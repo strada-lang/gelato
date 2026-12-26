@@ -1,5 +1,6 @@
 # Port of Gelato's t/mapping.t
 
+use lib "t/lib";
 use Test;
 use Gelato;
 use Mapped;

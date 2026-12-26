@@ -1,6 +1,7 @@
 # Form tokens (csrf), the small helpers, the route list, development mode,
 # the default 404, and caching / ranges of files.
 
+use lib "t/lib";
 use Test;
 use Gelato;
 use Extra;

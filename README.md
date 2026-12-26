@@ -532,3 +532,7 @@ default `~/p/cannoli/cannoli`); without Cannoli that half is skipped.
 (the Perl suite passes here too, and was used to check the expected
 results); `multipart.t` and `psgi.t` test parts that are not ported.
 Cookie text was compared with CGI::Cookie's.
+
+## License
+
+GNU General Public License, version 2. See [LICENSE](LICENSE).

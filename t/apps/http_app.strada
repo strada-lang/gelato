@@ -1,5 +1,5 @@
 # The test applications on Strada's HTTP::Server:
-#   strada -L lib -L t/lib t/http_app.strada -o build/gelato_http_app
+#   strada -L lib -L t/lib t/apps/http_app.strada -o build/gelato_http_app
 #   ./build/gelato_http_app 8080
 
 use HTTP::Server;

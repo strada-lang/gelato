@@ -18,8 +18,8 @@ has()  { if printf '%s' "$1" | grep -qi -- "$2"; then ok "$3"; else nok "$3" "no
 hasnt(){ if printf '%s' "$1" | grep -qi -- "$2"; then nok "$3" "unexpected '$2'"; else ok "$3"; fi; }
 
 mkdir -p build
-$STRADA --shared -L lib -L t/lib t/cannoli_app.strada -o build/gelato_test_app.so || exit 1
-$STRADA -L lib -L t/lib t/http_app.strada -o build/gelato_http_app || exit 1
+$STRADA --shared -L lib -L t/lib t/apps/cannoli_app.strada -o build/gelato_test_app.so || exit 1
+$STRADA -L lib -L t/lib t/apps/http_app.strada -o build/gelato_http_app || exit 1
 
 # a file too large for an ordinary response (send_file streams it or hands
 # it to the server)

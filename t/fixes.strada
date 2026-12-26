@@ -3,6 +3,7 @@
 # save left behind, a database that refuses a session, the route list of
 # a relative static directory.
 
+use lib "t/lib";
 use Test;
 use Gelato;
 use Gelato::Session::File;

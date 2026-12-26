@@ -1,6 +1,7 @@
 # Files served from directories (static => { prefix => directory }) and
 # $self->r()->send_file.
 
+use lib "t/lib";
 use Test;
 use Gelato;
 use Filed;

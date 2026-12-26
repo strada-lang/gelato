@@ -1,6 +1,7 @@
 # before_action (a hook that runs before every action of a class) and the
 # messages for a path that has no page.
 
+use lib "t/lib";
 use Test;
 use Gelato;
 use Guarded;
