@@ -4,3 +4,4 @@ build/gelato
 build/gelato.strada
 build/tool/
 config.mk
+build/
