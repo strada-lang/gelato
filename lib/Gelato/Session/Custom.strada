@@ -1,5 +1,5 @@
 package Gelato::Session::Custom;
-version "0.27.0";
+version "0.27.1";
 
 # Gelato::Session::Custom - a session store made of your own functions,
 # for a backend Gelato has no store for (Redis, memcached, a key-value

@@ -1,5 +1,5 @@
 package Gelato::RequestResponse;
-version "0.27.0";
+version "0.27.1";
 
 # Gelato::RequestResponse - what $self->r() returns: every Gelato::Guts
 # method (print, status, header, param, cookie, detach, ...).

@@ -1,5 +1,5 @@
 package Gelato::Routes;
-version "0.27.0";
+version "0.27.1";
 
 # Gelato::Routes - what an application answers, as a list. (An addition to
 # Perl's Drogo.) Paths are found by class names, so there is no table to

@@ -1,5 +1,5 @@
 package Gelato::Static;
-version "0.27.0";
+version "0.27.1";
 
 # Gelato::Static - files served from directories of the project. (An
 # addition to Perl's Drogo, which leaves files to the web server.)

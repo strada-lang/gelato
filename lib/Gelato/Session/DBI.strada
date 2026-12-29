@@ -1,5 +1,5 @@
 package Gelato::Session::DBI;
-version "0.27.0";
+version "0.27.1";
 
 # Gelato::Session::DBI - sessions as rows of a database table, through
 # Strada's DBI (SQLite, MySQL, PostgreSQL). Gelato itself does not load
