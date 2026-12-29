@@ -113,6 +113,15 @@ TARGETS := $(if $(CANNOLI_ENTRY),$(BUILD)/$(APP).so) $(if $(HTTP_ENTRY),$(BUILD)
 CONSOLE := $(BUILD)/console
 TEST_PROGRAMS := $(patsubst %.strada,$(BUILD)/%,$(TESTS))
 
+# JOBS jobs, unless make is given -j itself or was started by another make
+# (which shares its jobs). "make clean all" does one after the other.
+ifeq ($(MAKELEVEL),0)
+MAKEFLAGS += -j$(JOBS)
+endif
+ifneq ($(filter clean reset,$(MAKECMDGOALS)),)
+.NOTPARALLEL:
+endif
+
 .PHONY: all objects run test routes console clean gelato-info
 .DEFAULT_GOAL := all
 

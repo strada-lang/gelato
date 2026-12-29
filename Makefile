@@ -32,7 +32,18 @@ DATADIR      ?= $(PREFIX)/share
 DESTDIR      ?=
 HOMEDIR      := $(DATADIR)/gelato
 
-.PHONY: all lib install uninstall test integration test-tool check example clean distclean
+# One job per core, unless make is given -j itself. A make started by another
+# one shares that one's jobs.
+JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)
+ifeq ($(MAKELEVEL),0)
+MAKEFLAGS += -j$(JOBS)
+endif
+# "make clean all" does one after the other
+ifneq ($(filter clean distclean reset uninstall,$(MAKECMDGOALS)),)
+.NOTPARALLEL:
+endif
+
+.PHONY: all lib install uninstall test integration test-tool check example example-app example-http clean distclean
 .DEFAULT_GOAL := all
 
 all: lib build/gelato
@@ -95,11 +106,20 @@ integration:
 test-tool: all
 	STRADA=$(STRADA) CANNOLI=$(CANNOLI) t/tool.sh
 
-check: test integration test-tool
+# one after the other: they share build/ and use fixed ports
+check:
+	@$(MAKE) --no-print-directory test
+	@$(MAKE) --no-print-directory integration
+	@$(MAKE) --no-print-directory test-tool
 
-example:
+example: example-app example-http
+
+example-app:
 	@mkdir -p build
 	$(STRADA) --shared -L lib -L examples examples/app_cannoli.strada -o build/example_app.so
+
+example-http:
+	@mkdir -p build
 	$(STRADA) -L lib -L examples examples/app_http.strada -o build/example_http
 
 clean:
