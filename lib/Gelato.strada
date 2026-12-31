@@ -1,5 +1,5 @@
 package Gelato;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato - lightweight web framework (a Strada port of the dispatcher of
 # Perl's Drogo 0.27).

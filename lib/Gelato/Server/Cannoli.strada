@@ -1,5 +1,5 @@
 package Gelato::Server::Cannoli;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Server::Cannoli - serve a Gelato application from Cannoli, as a
 # handler library.

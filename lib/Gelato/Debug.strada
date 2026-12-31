@@ -1,5 +1,5 @@
 package Gelato::Debug;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Debug - the pages of development mode. (An addition to Perl's
 # Gelato.)

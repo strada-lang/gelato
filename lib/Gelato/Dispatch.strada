@@ -1,5 +1,5 @@
 package Gelato::Dispatch;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Dispatch - dispatching framework for Gelato.
 #

@@ -1,5 +1,5 @@
 package Gelato::Session::File;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Session::File - sessions as files of one directory, a file a
 # session, named by its id. The default store: it needs nothing set up

@@ -1,6 +1,6 @@
 [package]
 name = "gelato"
-version = "0.27.1"
+version = "0.27.2"
 description = "A web framework: requests are dispatched to the functions of a class"
 license = "GPL-2.0"
 keywords = ["web", "framework", "http", "drogo"]

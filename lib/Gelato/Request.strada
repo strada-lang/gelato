@@ -1,5 +1,5 @@
 package Gelato::Request;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Request - what $self->request() / $self->req() returns.
 

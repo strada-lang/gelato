@@ -1,5 +1,5 @@
 package Gelato::Session::Memory;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Session::Memory - sessions in a hash of the process. For tests
 # and for a server that is one process (HTTP::Server). Under a server

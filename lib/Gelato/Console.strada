@@ -1,5 +1,5 @@
 package Gelato::Console;
-version "0.27.1";
+version "0.27.2";
 
 # Gelato::Console - an application from the command line: its routes, and
 # one request run in memory. (An addition to Perl's Drogo.) `gelato routes`
