@@ -5,7 +5,7 @@
 #
 #   $(MAKE) -f mk/modules.mk FROM=lib TREE=build/lib STATE=build/lib.state objects
 #
-#   FROM    directory of the module sources (FROM/Foo/Bar.strada)
+#   FROM    directory of the module sources (FROM/Foo/Bar.strada or .sm)
 #   TREE    where they are compiled: the sources are copied there and each
 #           object is written beside its copy (TREE/Foo/Bar.o), which is
 #           where `use Foo::Bar;` looks for it. FROM stays clean.
@@ -25,9 +25,9 @@ OPT    ?= -O1
 JOBS   ?= $(shell nproc 2>/dev/null || echo 2)
 
 SELF    := $(lastword $(MAKEFILE_LIST))
-MODULES := $(patsubst ./%,%,$(shell cd $(FROM) && find $(ONLY) -name '*.strada'))
+MODULES := $(patsubst ./%,%,$(shell cd $(FROM) && find $(ONLY) -name '*.strada' -o -name '*.sm'))
 SOURCES := $(MODULES:%=$(TREE)/%)
-OBJECTS := $(SOURCES:.strada=.o)
+OBJECTS := $(addsuffix .o,$(basename $(SOURCES)))
 LFLAGS  := -L $(TREE) $(foreach d,$(LPATH),-L $(d))
 
 # Objects are rebuilt when the compiler changes: stradac.id is beside the
@@ -47,6 +47,10 @@ $(TREE)/%.strada: $(FROM)/%.strada
 	@mkdir -p $(dir $@)
 	@cp $< $@
 
+$(TREE)/%.sm: $(FROM)/%.sm
+	@mkdir -p $(dir $@)
+	@cp $< $@
+
 # One module, one object. Every source is in place before any compile: a
 # compile reads the modules its file uses.
 #
@@ -56,11 +60,18 @@ $(TREE)/%.strada: $(FROM)/%.strada
 # only when the module's functions, signatures or classes do. So a change
 # inside a function body rebuilds one object, and a changed signature
 # rebuilds the modules that use it.
+define COMPILE
+@echo $@ >> $(STATE)/rebuilt.flag
+@echo "  compile  $*"
+@mkdir -p $(dir $(STATE)/deps/$*.d)
+@$(STRADA) -M $(OPT) $(LFLAGS) --deps-interfaces --deps=$(STATE)/deps/$*.d $<
+endef
+
 $(TREE)/%.o: $(TREE)/%.strada $(COMPILER_ID) $(if $(SETTLE),settle-force) | $(SOURCES)
-	@echo $@ >> $(STATE)/rebuilt.flag
-	@echo "  compile  $*"
-	@mkdir -p $(dir $(STATE)/deps/$*.d)
-	@$(STRADA) -M $(OPT) $(LFLAGS) --deps-interfaces --deps=$(STATE)/deps/$*.d $<
+	$(COMPILE)
+
+$(TREE)/%.o: $(TREE)/%.sm $(COMPILER_ID) $(if $(SETTLE),settle-force) | $(SOURCES)
+	$(COMPILE)
 
 # Three steps, each a new make run in parallel (with JOBS jobs, or the
 # jobs of the make that started this one when it was given -j).
@@ -83,7 +94,7 @@ objects:
 	+@jobs=-j$(JOBS); case "$$MAKEFLAGS" in *jobserver*) jobs=;; esac; \
 	if [ -d $(STATE)/deps ]; then \
 	  why=; [ "$$(cat $(STATE)/built-with 2>/dev/null)" = "$(strip $(BUILT_WITH))" ] || why="another compiler or Gelato"; \
-	  for f in $$(cd $(TREE) 2>/dev/null && find . -name '*.strada'); do \
+	  for f in $$(cd $(TREE) 2>/dev/null && find . -name '*.strada' -o -name '*.sm'); do \
 	    [ -f "$(FROM)/$$f" ] || why="$${f#./} is gone"; done; \
 	  if [ -n "$$why" ]; then echo "  rebuild  $(TREE) ($$why)"; rm -rf $(TREE) $(STATE); fi; \
 	fi; \
@@ -106,6 +117,6 @@ settle-force:
 
 ifneq ($(filter pass,$(MAKECMDGOALS)),)
 ifndef SETTLE
--include $(MODULES:%.strada=$(STATE)/deps/%.d)
+-include $(patsubst %,$(STATE)/deps/%.d,$(basename $(MODULES)))
 endif
 endif

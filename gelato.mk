@@ -26,7 +26,7 @@
 # Variables (all optional except GELATO):
 #   APP            output name (default: the directory's name)
 #   ROOT           the root class (default: the one an entry file names)
-#   LIB            the application's modules (default: lib)
+#   LIB            the application's modules, .strada or .sm (default: lib)
 #   CANNOLI_ENTRY  entry file of the Cannoli library (default: app_cannoli.strada)
 #   HTTP_ENTRY     entry file of the program (default: app_http.strada)
 #   BUILD          build directory (default: build)
@@ -106,7 +106,7 @@ GELATO_TREE    := $(GELATO)/build/lib
 GELATO_MAKE    := $(MAKE) --no-print-directory -C $(GELATO) lib $(MK_ARGS)
 endif
 
-APP_OBJECTS    := $(patsubst $(LIB)/%.strada,$(APP_TREE)/%.o,$(shell find $(LIB) -name '*.strada' 2>/dev/null))
+APP_OBJECTS    := $(patsubst $(LIB)/%,$(APP_TREE)/%.o,$(basename $(shell find $(LIB) -name '*.strada' -o -name '*.sm' 2>/dev/null)))
 GELATO_OBJECTS := $(patsubst $(GELATO_FROM)/%.strada,$(GELATO_TREE)/%.o,$(shell find $(GELATO_FROM)/Gelato.strada $(GELATO_FROM)/Gelato -name '*.strada'))
 
 TARGETS := $(if $(CANNOLI_ENTRY),$(BUILD)/$(APP).so) $(if $(HTTP_ENTRY),$(BUILD)/$(APP)_http)
@@ -134,7 +134,7 @@ ifndef GELATO_LINKING
 # Gelato's objects first (nothing to do once they are built), then the
 # application's, which read them.
 objects:
-	$(if $(GELATO_MAKE),@$(GELATO_MAKE))
+	$(if $(GELATO_MAKE),+@$(GELATO_MAKE))
 	@$(MAKE) --no-print-directory -f $(MODULES_MK) $(MK_ARGS) \
 	  FROM=$(LIB) TREE=$(APP_TREE) STATE=$(BUILD)/state LPATH=$(GELATO_TREE) objects
 

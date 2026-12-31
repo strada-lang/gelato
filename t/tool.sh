@@ -117,6 +117,13 @@ if [ -n "$CANNOLI" ] && nm -D "$CANNOLI" 2>/dev/null | grep -q ' strada_attr_def
     rm lib/MyShop/cart/items.strada; sed -i '/^use MyShop::cart::items;$/d' lib/MyShop/cart.strada
     for _ in $(seq 150); do [ "$(code --max-time 2 $U/cart/items/)" = 404 ] && break; sleep 0.2; done
     is "$(code $U/cart/items/)" "404" "a class that is removed is no longer served"
+
+    # a module may be a .sm file
+    sed 's/Cart/Basket/' lib/MyShop/cart.strada > lib/MyShop/cart.sm; rm lib/MyShop/cart.strada
+    if until_has "$U/cart/" "Basket"; then ok "a class in a .sm file is served"; else nok "a class in a .sm file is served" "$(curl -s $U/cart/; tail -5 "$T/cannoli.log")"; fi
+    gelato add cart/more > /dev/null
+    is "$(ls lib/MyShop | grep -c '^cart\.')" "1" "add: finds the class in the .sm file"
+    has "$(cat lib/MyShop/cart.sm)" "use MyShop::cart::more;" "add: and writes the use line there"
     stop cannoli
 else
     echo "# no Cannoli that loads module objects: not tested with one"

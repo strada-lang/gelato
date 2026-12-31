@@ -96,7 +96,7 @@ GELATO ?= $(shell gelato home)     # or the path of this checkout
 include $(GELATO)/gelato.mk
 ```
 
-With modules in `lib/` and the entry files `app_cannoli.strada` and
+With modules in `lib/` (`.strada` or `.sm`) and the entry files `app_cannoli.strada` and
 `app_http.strada` (either or both), that gives `make` (`build/shop.so` for
 Cannoli, `build/shop_http` with its own server), `make run` and
 `make clean`. Every module is compiled on its own (`strada -M`), so a

@@ -164,6 +164,7 @@ func root_class() str {
 func class_file(str $class) str {
     my str $path = $class;
     $path =~ s/::/\//g;
+    return "lib/" . $path . ".sm" if is_file("lib/" . $path . ".sm");
     return "lib/" . $path . ".strada";
 }
 
@@ -190,8 +191,9 @@ func library_module(str $class) str {
         push(@dirs, dirname($dir) . "/lib/strada/lib", $dir . "/lib");
     }
     foreach my str $dir (@dirs) {
-        my str $file = $dir . "/" . $first . ".strada";
-        return $file if is_file($file);
+        foreach my str $file ($dir . "/" . $first . ".strada", $dir . "/" . $first . ".sm") {
+            return $file if is_file($file);
+        }
     }
     return "";
 }
@@ -380,7 +382,7 @@ func snapshot() str {
     }
     if (is_dir("lib")) {
         foreach my str $name (files_under("lib")) {
-            push(@files, "lib/" . $name) if $name =~ /\.strada$/;
+            push(@files, "lib/" . $name) if $name =~ /\.(strada|sm)$/;
         }
     }
     foreach my str $name (sort(@files)) {
